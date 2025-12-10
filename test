@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Test GitHub Pages - Affichage IP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        h1 {
+            color: #0366d6; /* Couleur GitHub */
+        }
+        #ip-address {
+            font-size: 2em;
+            font-weight: bold;
+            color: #28a745; /* Vert pour l'IP */
+            margin-top: 15px;
+        }
+        .loading {
+            font-style: italic;
+            color: #6a6a6a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mon Test GitHub Pages</h1>
+        <p>
+            Cette page affiche l'adresse IP publique de votre connexion Internet :
+        </p>
+        <p class="loading" id="status">Chargement de l'adresse IP...</p>
+        <div id="ip-address"></div>
+    </div>
+
+    <script>
+        // Fonction pour récupérer l'adresse IP de l'utilisateur
+        function getIPAddress() {
+            // Utilisation d'un service public et gratuit (ipify) pour récupérer l'IP de l'utilisateur
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('status').textContent = "Adresse IP trouvée :";
+                    document.getElementById('ip-address').textContent = data.ip;
+                })
+                .catch(error => {
+                    console.error('Erreur lors de la récupération de l\'IP:', error);
+                    document.getElementById('status').textContent = "Erreur lors du chargement de l'adresse IP.";
+                    document.getElementById('ip-address').textContent = "N/A";
+                });
+        }
+
+        // Appel de la fonction au chargement de la page
+        getIPAddress();
+    </script>
+
+</body>
+</html>
